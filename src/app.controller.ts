@@ -1,0 +1,19 @@
+import { Controller, Get } from '@nestjs/common';
+import { AppService } from './app.service.js';
+
+
+// localhost:3000/detail
+@Controller()
+export class AppController {
+  constructor(private readonly appService: AppService) { }
+
+  @Get()
+  getHello(): string {
+    return this.appService.getHello();
+  }
+
+  @Get("detail")
+  getDetail(): string {
+    return this.appService.getDetail();
+  }
+}
